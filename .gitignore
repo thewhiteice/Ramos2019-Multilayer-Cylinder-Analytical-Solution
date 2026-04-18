@@ -1,3 +1,5 @@
 .vscode/
+playground/
+/src/__pycache__
 
 NOTES.md
