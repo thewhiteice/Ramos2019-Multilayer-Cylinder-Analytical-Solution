@@ -1,7 +1,7 @@
 import jax.numpy as np
 
 def compute_Delta(r, a, b, f, ksai, W):
-    Delta = [[0.0]*3 for _ in range(3)]
+    Delta = [0.0]*3
 
     Delta[0] = (r*(b[0,1]*(f[0]*f[2]-f[3])/f[8] 
                 + b[1,1]*(f[0]*f[4]+f[5])/f[8] 

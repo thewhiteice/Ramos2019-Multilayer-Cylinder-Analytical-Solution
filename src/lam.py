@@ -1,7 +1,7 @@
 import jax.numpy as np
 
 def compute_lam(r_in, r_out, a, k, ka, f, ks, gk, gnk):
-    lam = [[0.0]*3 for _ in range(3)]
+    lam = [0.0]*3
 
     # λ₁ 第一行
     lam[0] = (-2 * np.pi / a[2][2]) * (r_out * f[0] / (f[1] * ka[0])) * (
