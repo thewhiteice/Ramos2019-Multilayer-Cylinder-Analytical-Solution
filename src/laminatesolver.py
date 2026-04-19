@@ -1,4 +1,5 @@
 import jax.numpy as np
+import jax.scipy.linalg.solve as linalg_solve
 
 from src.assemble_k_f import assemble_K_f
 
@@ -12,3 +13,10 @@ class LaminateSolver:
     def assemble_system(self):
         K, f = assemble_K_f(self.layers, self.p0, self.pn, self.Pz)
         return K, f
+
+    def solve(self):
+        K, f = self.assemble_system()
+        x = linalg_solve(K, f)
+        p = x[:-1]                            
+        C = x[-1]                     
+        return p, C
