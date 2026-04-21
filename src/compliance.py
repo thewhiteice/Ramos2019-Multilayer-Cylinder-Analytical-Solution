@@ -12,7 +12,7 @@ def compute_compliance(alpha, mat):
     a[0][2] = -(mat['nu13']/mat['E11'])*c2 - (mat['nu23']/mat['E22'])*s2 # a13
     a[0][3] = 2*cs*(-mat['nu13']/mat['E11'] + mat['nu23']/mat['E22'])    # a14
     a[1][1] = (s4/mat['E11'] + c2s2*(2*(-mat['nu12']/mat['E11'])
-             + 1./mat['G12']) + c4/mat['E11'])                          # a22
+             + 1./mat['G12']) + c4/mat['E22'])                          # a22
     a[1][2] = (c2s2*(1./mat['E11']+1./mat['E22'] 
              - 1./mat['G12']) - mat['nu12']/mat['E11']*(s4+c4))         # a23
     a[1][3] = (c2*cs*(-2.*mat['nu12']/mat['E11'] - 2./mat['E22'] + 1./mat['G12'])
