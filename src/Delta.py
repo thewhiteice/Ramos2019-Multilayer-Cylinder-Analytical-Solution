@@ -11,7 +11,7 @@ def compute_Delta(r, a, b, f, ksai, W):
                 - b[1,1]*(f[1]*f[5]+f[4])/f[8] 
                 - b[1,3]*(f[1]*f[7]-f[6])/f[8]))
 
-    Delta[2] = (r*(a[1,2]+b[0,1*ksai[0]*W[0]] 
+    Delta[2] = (r*(a[1,2]+b[0,1]*ksai[0]*W[0] 
                 + b[1,1]*ksai[0]*W[1] + b[1,3]*W[2]))
 
     Delta = np.array(Delta)

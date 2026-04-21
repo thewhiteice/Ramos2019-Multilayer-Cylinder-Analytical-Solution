@@ -1,5 +1,5 @@
 import jax.numpy as np
-import jax.scipy.linalg.solve as linalg_solve
+from jax.scipy.linalg import solve as linalg_solve
 
 from src.assemble_k_f import assemble_K_f
 

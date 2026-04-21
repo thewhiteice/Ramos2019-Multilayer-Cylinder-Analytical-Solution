@@ -22,12 +22,12 @@ class Layer:
         self.k, self.g1, self.gk, self.gnk = compute_k_and_g(self.beta)
         self.f_interface = compute_f(self.c, self.k, self.gk, 
                                     self.gnk, self.c)
-        self.ksai = compute_ksai(alpha, self.beta)
-        self.kappa = compute_kappa(r_in, r_out, self.k, self.f)
+        self.ksai = compute_ksai(self.compliance, self.beta)
+        self.kappa = compute_kappa(r_in, r_out, self.k, self.f_interface)
         self.W_interface = compute_W(self.c, self.c, self.k, 
                                     self.ksai, self.gk, self.gnk)
         self.Delta = compute_Delta(r_in, self.compliance, self.beta, 
-                                self.f_interface, self.ksai, self.W)
+                                self.f_interface, self.ksai, self.W_interface)
         self.lam = compute_lam(r_in, r_out, self.compliance, self.k, 
                                 self.kappa, self.f_interface, self.ksai, 
                                 self.gk, self.gnk)
