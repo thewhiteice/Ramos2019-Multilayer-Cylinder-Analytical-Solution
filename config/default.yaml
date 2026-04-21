@@ -16,9 +16,9 @@ Material:
   G12: 5.24   # GPa
 
 Loads:
-  internal_pressure: 20   # MPa
-  external_pressure: 2    # MPa
-  axial_force: 100e3      # N
+  internal_pressure: 20.   # MPa
+  external_pressure: 2.    # MPa
+  axial_force: 100.e3      # N
 
 Failure_Criterial:
   - type: "Tsai-Wu"

@@ -1,4 +1,4 @@
-import yaml
+from ruamel.yaml import YAML, YAMLError
 from typing import Any
 from pathlib import Path
 
@@ -19,12 +19,14 @@ def read_config(filename: str) -> dict[str, Any]:
     project_root = Path(__file__).resolve().parent.parent
     config_path = project_root / "config" / filename
 
+    yaml = YAML(typ='safe')
+
     try:
         with open(config_path, 'r', encoding='utf-8') as f:
-            return yaml.safe_load(f)
+            return yaml.load(f)
     except FileNotFoundError:
         raise FileNotFoundError(f"配置文件不存在: {config_path}")
-    except yaml.YAMLError as e:
+    except YAMLError as e:
         raise ValueError(f"YAML 解析错误: {e}")
 
 # 维持mm‑N‑MPa单位制
