@@ -17,7 +17,7 @@ Material:
 
 Loads:
   internal_pressure: 20   # MPa
-  externel_pressure: 2    # MPa
+  external_pressure: 2    # MPa
   axial_force: 100e3      # N
 
 Failure_Criterial:
