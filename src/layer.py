@@ -31,3 +31,26 @@ class Layer:
         self.lam = compute_lam(r_in, r_out, self.compliance, self.k, 
                                 self.kappa, self.f_interface, self.ksai, 
                                 self.gk, self.gnk)
+
+    def compute_sigma_at_r(self, r, p_l, p_r, C):
+        """
+        计算在半径r处的应力分布
+        返回参数顺序: s_rr, s_tt, s_tz, s_zz, s_VM 
+        """
+        q = r/self.r_out
+        f = compute_f(self.c, self.k, self.gk, self.gnk, q)
+        W = compute_W(q, self.c, self.k, self.ksai, self.gk, self.gnk)
+
+        s_rr = (((p_l*f[0]-p_r)/f[8])*f[2] + ((p_r*f[1]-p_l)/f[8])*f[3] 
+                    + C*self.ksai[0]*W[0])
+        s_tt = (((p_l*f[0]-p_r)/f[8])*f[4] - ((p_r*f[1]-p_l)/f[8])*f[5] 
+                    + C*self.ksai[0]*W[1])
+        s_tz = (-((p_l*f[0]-p_r)/f[8])*f[6] - ((p_r*f[1]-p_l)/f[8])*f[7] 
+                    + C*W[2])
+        s_zz = (C - (self.compliance[0,2]*s_rr + self.compliance[1,2]*s_tt 
+                    + self.compliance[2,3]*s_tz)/self.compliance[2,2]) 
+
+        s_VM = np.sqrt(s_rr**2 + s_tt**2 + s_zz**2 - s_rr*s_tt - s_tt*s_zz 
+                        - s_zz*s_rr + 3*s_tz**2)
+
+        return s_rr, s_tt, s_tz, s_zz, s_VM
