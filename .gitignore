@@ -1,5 +1,7 @@
 .vscode/
+.pytest_cache/
+
 playground/
-/src/__pycache__
+__pycache__/
 
 NOTES.md
