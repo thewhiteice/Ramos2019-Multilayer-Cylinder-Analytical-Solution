@@ -27,7 +27,7 @@ def assemble_K_f(layers, p0, pn, Pz):
 
     f[0] = -layers[0].Delta[0]*p0
     f[n-2] = layers[n-1].Delta[1]*pn
-    f[n-1] = (np.pi*(p0-pn)*layers[0].r_in**2 + Pz 
+    f[n-1] = (np.pi*(p0*layers[0].r_in**2-pn*layers[n-1].r_out**2) + Pz 
              - layers[0].lam[0]*p0 - layers[n-1].lam[1]*pn)
 
     K = np.array(K)
